@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Life System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #222;
+  transition: 0.3s;
+}
+body.dark {
+  background: #121212;
+  color: #eee;
+}
+header {
+  background: linear-gradient(135deg,#4facfe,#00f2fe);
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+section {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+.box {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+body.dark .box {
+  background: #1e1e1e;
+}
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #4facfe;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+}
+.progress {
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.progress div {
+  height: 20px;
+  background: #4facfe;
+  width: 0%;
+}
+footer {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>My Advanced Life System</h1>
+  <p>Aatif Abdullah | Class 9 | St. Karen's Secondary School</p>
+  <button onclick="toggleDark()">🌙 Dark Mode</button>
+</header>
+
+<section>
+
+<div class="box">
+<h2>🎯 Life Goal</h2>
+<input id="goal" placeholder="Enter your main goal">
+<button onclick="saveGoal()">Save Goal</button>
+<p id="showGoal"></p>
+</div>
+
+<div class="box">
+<h2>✅ Habit Tracker</h2>
+<label><input type="checkbox" class="habit"> Study Daily</label><br>
+<label><input type="checkbox" class="habit"> Exercise</label><br>
+<label><input type="checkbox" class="habit"> Read Books</label><br>
+<label><input type="checkbox" class="habit"> Sleep on Time</label><br>
+<br>
+<button onclick="saveHabits()">Save Habits</button>
+</div>
+
+<div class="box">
+<h2>📈 Progress</h2>
+<div class="progress">
+  <div id="bar"></div>
+</div>
+<p id="percent">0% completed</p>
+</div>
+
+<div class="box">
+<h2>🧠 Daily Review</h2>
+<textarea id="review" rows="4" placeholder="What did you learn today?"></textarea>
+<button onclick="saveReview()">Save Review</button>
+</div>
+
+<div class="box">
+<h2>⚙ Life Formula</h2>
+<p><strong>Dream → Plan → Action → Review → Improve → Repeat</strong></p>
+<button onclick="alert('Discipline beats motivation. Keep going 🚀')">
+Motivation
+</button>
+</div>
+
+</section>
+
+<footer>
+<p>System > Motivation | Built for Success</p>
+</footer>
+
+<script>
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+function saveGoal(){
+  const goal = document.getElementById("goal").value;
+  localStorage.setItem("goal", goal);
+  showGoal();
+}
+
+function showGoal(){
+  document.getElementById("showGoal").innerText =
+  "Current Goal: " + (localStorage.getItem("goal") || "");
+}
+showGoal();
+
+function saveHabits(){
+  const habits = document.querySelectorAll(".habit");
+  let done = 0;
+  habits.forEach((h,i)=>{
+    localStorage.setItem("habit"+i, h.checked);
+    if(h.checked) done++;
+  });
+  let percent = Math.round((done / habits.length) * 100);
+  document.getElementById("bar").style.width = percent + "%";
+  document.getElementById("percent").innerText = percent + "% completed";
+}
+
+function saveReview(){
+  localStorage.setItem("review", document.getElementById("review").value);
+}
+
+window.onload = ()=>{
+  const habits = document.querySelectorAll(".habit");
+  habits.forEach((h,i)=>{
+    h.checked = localStorage.getItem("habit"+i) === "true";
+  });
+  document.getElementById("review").value =
+  localStorage.getItem("review") || "";
+  saveHabits();
+};
+</script>
+
+</body>
+</html>
